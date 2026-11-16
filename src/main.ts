@@ -1,12 +1,12 @@
 import { App, Plugin } from "obsidian";
 import { IPlaceExtensionSettings, IPlacesExtensionHostSettings } from "places-shared/settings";
-import { IPlacePluginExtension, IPlacePluginExtensionExports, registerPlaceExtensionLifecycle, settingsOnlyExports, PLACES_EXTENSION_API_VERSION, type ExtensionSettingsGroup } from "places-shared/services";
+import { IPlacePluginExtension, IPlacePluginExtensionExports, registerPlaceExtensionLifecycle, settingsOnlyExports, PLACES_EXTENSION_API_VERSION, type ExtensionSettingsGroup } from "places-shared/obsidian/services";
 import { Utilities, configureRequestLogging } from "places-shared/utils";
-import { apiKeySettingItem, styleDropdownItem } from "places-shared/ui";
-import { buildImageAlignment } from "places-maplibre-base";
+import { apiKeySettingItem, settingsPageStatus, styleDropdownItem } from "places-shared/obsidian/ui";
+import { buildImageAlignment } from "places-shared/obsidian/maplibre";
 import { ProtomapsMapBlockProcessor, protomapsStyleUrl, PROTOMAPS_STYLES, PROTOMAPS_STYLE_IDS, DEFAULT_PROTOMAPS_LANGUAGE } from "./ProtomapsMapBlockProcessor";
 import "maplibre-gl/dist/maplibre-gl.css";
-import "places-maplibre-base/styles.css";
+import "places-shared/maplibre-styles.css";
 
 const DEFAULT_SETTINGS: IPlaceExtensionSettings = {
   defaultStyle: "light",
@@ -14,7 +14,6 @@ const DEFAULT_SETTINGS: IPlaceExtensionSettings = {
 };
 
 export default class ProtomapsPlugin extends Plugin implements IPlacePluginExtension {
-
   onload() {
     registerPlaceExtensionLifecycle(this);
   }
@@ -23,10 +22,8 @@ export default class ProtomapsPlugin extends Plugin implements IPlacePluginExten
     configureRequestLogging(mainSettings.developerMode);
     Utilities.applyDefaults(extensionSettings, DEFAULT_SETTINGS);
 
-    // Every Protomaps request carries the key, so without one the provider has
-    // nothing to register beyond its settings.
     if (!extensionSettings.apiKey) {
-      return settingsOnlyExports(this.settingsGroup());
+      return settingsOnlyExports(this.settingsGroup(extensionSettings));
     }
 
     const mapBlockProcessor = new ProtomapsMapBlockProcessor(app, extensionSettings, mainSettings.units, mainSettings.developerMode);
@@ -52,13 +49,15 @@ export default class ProtomapsPlugin extends Plugin implements IPlacePluginExten
           imageAlignment: buildImageAlignment(app, 'Protomaps', getStyleUrl)
         }
       ],
-      settingsGroup: this.settingsGroup()
+      settingsGroup: this.settingsGroup(extensionSettings)
     };
   }
 
-  private settingsGroup(): ExtensionSettingsGroup {
+  private settingsGroup(settings: IPlaceExtensionSettings): ExtensionSettingsGroup {
     return {
       heading: "Protomaps",
+      ...settingsPageStatus(() => Boolean(settings.apiKey?.trim())),
+      reloadOn: ["apiKey", "defaultStyle"],
       items: [
         apiKeySettingItem("Protomaps"),
         {
