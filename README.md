@@ -11,7 +11,7 @@ This is not a stand-alone plugin, to use, install along side [Places](https://co
 | Map tiles and styles | Loads the selected style and its vector tiles   |
 | Glyphs and sprites   | Loads the label fonts and icons the style names |
 
-Style requests go to `https://api.protomaps.com/styles/v5/<style>/<language>.json`. Glyphs and sprites go to `protomaps.github.io/basemaps-assets`.
+Hosted style requests go to `https://api.protomaps.com/styles/v5/<style>/<language>.json`. Glyphs and sprites go to `protomaps.github.io/basemaps-assets`.
 
 ## Background tasks
 
@@ -21,6 +21,7 @@ None.
 
 | Library                                                                                          | Purpose                                        |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| [@protomaps/basemaps](https://github.com/protomaps/basemaps)                                     | Local map styles                               |
 | [maplibre-gl](https://github.com/maplibre/maplibre-gl-js)                                        | GL map engine                                  |
 | [places-shared](https://github.com/bobstanton/places-shared)                                     | Shared map, overlay, routing, and utility code |
 | [places-shared/obsidian/maplibre](https://github.com/bobstanton/places-shared/obsidian/maplibre) | Shared map rendering                           |
