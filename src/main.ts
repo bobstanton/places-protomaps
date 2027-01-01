@@ -1,3 +1,4 @@
+import { overlayPresets } from "./TilesetPresets";
 import { App, Plugin } from "obsidian";
 import { IPlaceExtensionSettings, IPlacesExtensionHostSettings } from "places-shared/settings";
 import { IPlacePluginExtension, IPlacePluginExtensionExports, registerPlaceExtensionLifecycle, settingsOnlyExports, PLACES_EXTENSION_API_VERSION, type ExtensionSettingsGroup } from "places-shared/obsidian/services";
@@ -7,8 +8,6 @@ import { buildImageAlignment } from "places-shared/obsidian/maplibre";
 import { PROVIDER_ICON } from "./provider-icon";
 import { ProtomapsMapBlockProcessor, PROTOMAPS_STYLES, PROTOMAPS_STYLE_IDS, DEFAULT_PROTOMAPS_LANGUAGE } from "./ProtomapsMapBlockProcessor";
 import "maplibre-gl/dist/maplibre-gl.css";
-import "places-shared/error-styles.css";
-import "places-shared/maplibre-styles.css";
 
 const DEFAULT_SETTINGS: IPlaceExtensionSettings = {
   defaultStyle: "light",
@@ -34,6 +33,7 @@ export default class ProtomapsPlugin extends Plugin implements IPlacePluginExten
 
     return {
       apiVersion: PLACES_EXTENSION_API_VERSION,
+      overlayPresets: overlayPresets(extensionSettings),
       providers: [
         {
           name: "protomaps",

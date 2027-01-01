@@ -1,7 +1,7 @@
 {
 	"id": "places-protomaps",
 	"name": "Places - Protomaps",
-	"version": "0.0.3",
+	"version": "0.0.4",
 	"minAppVersion": "1.13.0",
 	"description": "Map provider for Places using Protomaps, with vector maps and POI discovery.",
 	"author": "Bob Stanton",
